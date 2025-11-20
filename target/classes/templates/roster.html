@@ -8,144 +8,195 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #eef2f7; /* svijetla moderna siva */
             min-height: 100vh;
         }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 24px;
         }
+
         nav {
-            background: rgba(255,255,255,0.95);
+            background: white;
             padding: 16px 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
             margin-bottom: 32px;
-            border-radius: 8px;
+            border-radius: 12px;
         }
+
         nav a {
             margin-right: 24px;
             text-decoration: none;
-            color: #667eea;
+            color: #1e3a8a; /* tamno plava */
             font-weight: 600;
-            transition: color 0.3s;
+            transition: color 0.25s ease;
         }
+
         nav a:hover {
-            color: #764ba2;
+            color: #2563eb; /* modern plava */
         }
+
+        /* --- HEADER TIMA --- */
         .team-header {
             background: white;
             padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
             margin-bottom: 32px;
         }
+
         .team-header h2 {
-            color: #667eea;
+            color: #1e3a8a;
             margin: 0 0 16px 0;
-            font-size: 2.5em;
-            text-shadow: none;
+            font-size: 2.4em;
         }
+
+        /* --- INFO GRID --- */
         .team-info {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 16px;
             margin-bottom: 24px;
         }
+
         .info-item {
-            background: #f8f9fa;
-            padding: 12px;
-            border-radius: 8px;
+            background: #f7f9fc;
+            padding: 14px;
+            border-radius: 10px;
         }
+
         .info-label {
-            font-size: 0.85em;
+            font-size: 0.8em;
             color: #6c757d;
             text-transform: uppercase;
             font-weight: 600;
             margin-bottom: 4px;
         }
+
         .info-value {
-            font-size: 1.2em;
-            color: #212529;
+            font-size: 1.25em;
+            color: #1e293b;
             font-weight: 600;
         }
-        .info-value:hover{
-            color: #646475;
+
+        .info-value:hover {
+            color: #475569;
         }
+
+        /* --- DUGMAD --- */
         .promote-btn {
-            background: #28a745;
+            background: #1e40af;
             color: white;
             padding: 12px 24px;
-            border-radius: 8px;
+            border-radius: 10px;
             border: none;
             cursor: pointer;
             font-weight: 600;
             font-size: 1em;
-            transition: all 0.3s;
+            transition: 0.2s ease-in-out;
         }
+
         .promote-btn:hover {
-            background: #218838;
+            background: #1e3a8a;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18);
         }
-        h3 {
+
+        .promote-btn-lose {
+            background: #b91c1c;
             color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: 0.2s ease-in-out;
+        }
+
+        .promote-btn-lose:hover {
+            background: #991b1b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+        }
+
+        /* --- NASLOV ROSTERA --- */
+        h3 {
+            color: #1e3a8a;
             font-size: 1.8em;
             margin-bottom: 24px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
         }
+
+        /* --- TABELA --- */
         table {
             border-collapse: collapse;
             width: 100%;
             background: white;
-            border-radius: 8px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
         }
+
         th, td {
             padding: 16px;
             text-align: left;
         }
+
         th {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1e40af; /* jaka plava umjesto gradijenta */
             color: white;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
             font-size: 0.85em;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
         }
+
         tr:nth-child(even) {
-            background: #f8f9fa;
+            background: #f7f9fc;
         }
+
         tr:hover {
-            background: #e9ecef;
+            background: #e8effa;
         }
+
+        /* --- POZICIJA BADGE --- */
         .position-badge {
-            background: #667eea;
+            background: #2563eb;
             color: white;
-            padding: 4px 12px;
+            padding: 6px 14px;
             border-radius: 12px;
             font-size: 0.85em;
             font-weight: 600;
         }
+
+        /* --- BROJ DRESA --- */
         .jersey-number {
             font-weight: bold;
-            color:#4b4ca2;
             font-size: 1.2em;
+            color: #1e3a8a;
         }
+
+        /* --- GODINE --- */
+        .players-age {
+            font-weight: bold;
+        }
+
+        /* --- PRAZAN ROSTER BOX --- */
         .empty-roster {
             background: white;
             padding: 48px;
             text-align: center;
-            border-radius: 8px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
         }
+
         .Btn-win-lose {
             display: flex;
-            gap: 16px;
-            margin-top: 16px;
-            justify-content: space-around;
-
+            gap: 20px;
+            justify-content: space-between;
+            margin-top: 20px;
         }
         .promote-btn-lose {
             background: #a72828;

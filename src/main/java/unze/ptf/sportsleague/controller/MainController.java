@@ -1,6 +1,9 @@
 package unze.ptf.sportsleague.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -23,13 +26,32 @@ public class MainController {
     @Autowired
     private CoachService coachService;
 
+    private void addUserInfoToModel(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.isAuthenticated() && !"anonymousUser".equals(auth.getName())) {
+            model.addAttribute("currentUser", auth.getName());
+            model.addAttribute("isAuthenticated", true);
+        } else {
+            model.addAttribute("isAuthenticated", false);
+        }
+    }
+
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/teams";
+    }
+
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+
     // Team routes
     @GetMapping("/teams")
     public String showTeams(Model model) {
-        System.out.println("[v0] Loading teams...");
         var teams = teamService.getAllTeams();
-        System.out.println("[v0] Found " + teams.size() + " teams");
         model.addAttribute("teams", teams);
+        addUserInfoToModel(model); // Add user info
         return "teams";
     }
 
@@ -42,10 +64,9 @@ public class MainController {
     // Player routes
     @GetMapping("/players")
     public String showPlayers(Model model) {
-        System.out.println("[v0] Loading players...");
         var players = playerService.getAllPlayers();
-        System.out.println("[v0] Found " + players.size() + " players");
         model.addAttribute("players", players);
+        addUserInfoToModel(model); // Add user info
         return "players";
     }
 
@@ -63,35 +84,39 @@ public class MainController {
             model.addAttribute("team", team);
             model.addAttribute("players", playerService.getPlayersByTeam(teamId));
         }
+        addUserInfoToModel(model); // Add user info
         return "roster";
     }
 
     // Coach routes
     @GetMapping("/coaches")
     public String showCoaches(Model model) {
-        System.out.println("[v0] Loading coaches...");
         var coaches = coachService.getAllCoaches();
-        System.out.println("[v0] Found " + coaches.size() + " coaches");
         model.addAttribute("coaches", coaches);
-        model.addAttribute("coach", null);
+        model.addAttribute("coach", new Coach());
         model.addAttribute("teams", teamService.getAllTeams());
+        addUserInfoToModel(model); // Add user info
         return "coaches";
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/coaches/new")
     public String newCoach(Model model) {
         model.addAttribute("coach", new Coach());
         model.addAttribute("coaches", coachService.getAllCoaches());
         model.addAttribute("teams", teamService.getAllTeams());
+        addUserInfoToModel(model); // Add user info
         return "coaches";
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/coaches")
     public String addCoach(@ModelAttribute Coach coach) {
         coachService.saveCoach(coach);
         return "redirect:/coaches";
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/coaches/edit/{id}")
     public String editCoach(@PathVariable Long id, Model model) {
         Coach coach = coachService.getCoachById(id).orElse(null);
@@ -101,15 +126,18 @@ public class MainController {
             model.addAttribute("teams", teamService.getAllTeams());
             model.addAttribute("editMode", true);
         }
+        addUserInfoToModel(model); // Add user info
         return "coaches";
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/coaches/update/{id}")
     public String updateCoach(@PathVariable Long id, @ModelAttribute Coach coachDetails) {
         coachService.updateCoach(id, coachDetails);
         return "redirect:/coaches";
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/coaches/delete/{id}")
     public String deleteCoach(@PathVariable Long id) {
         coachService.deleteCoach(id);

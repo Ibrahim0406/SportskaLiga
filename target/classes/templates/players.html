@@ -8,114 +8,137 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #eef2f7; /* moderna svijetlosiva */
             min-height: 100vh;
         }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 24px;
         }
+
+        /* --- NAVIGACIJA --- */
         nav {
-            background: rgba(255,255,255,0.95);
+            background: white;
             padding: 16px 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
             margin-bottom: 32px;
-            border-radius: 8px;
+            border-radius: 12px;
         }
+
         nav a {
             margin-right: 24px;
             text-decoration: none;
-            color: #667eea;
+            color: #1e3a8a;
             font-weight: 600;
-            transition: color 0.3s;
-        }
-        nav a:hover {
-            color: #764ba2;
-        }
-        h2 {
-            color: white;
-            font-size: 2.5em;
-            margin-bottom: 32px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            transition: 0.25s ease;
         }
 
-        .filter-section {
-            background: rgba(255,255,255,0.95);
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        nav a:hover {
+            color: #2563eb;
         }
+
+        /* --- NASLOV --- */
+        h2 {
+            color: #1e3a8a;
+            font-size: 2.4em;
+            margin-bottom: 32px;
+        }
+
+        /* --- FILTER KUTIJA --- */
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+        }
+
         .filter-section h3 {
             margin: 0 0 16px 0;
-            color: #667eea;
+            color: #1e3a8a;
             font-size: 1.2em;
         }
+
         .filter-buttons {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
         }
+
         .filter-btn {
             padding: 10px 20px;
-            border: 2px solid #667eea;
+            border: 2px solid #1e40af;
             background: white;
-            color: #667eea;
-            border-radius: 6px;
+            color: #1e40af;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.3s;
+            transition: 0.25s ease-in-out;
         }
+
         .filter-btn:hover {
-            background: #667eea;
+            background: #1e40af;
             color: white;
         }
+
         .filter-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1e3a8a;
             color: white;
-            border-color: #764ba2;
+            border-color: #1e3a8a;
         }
+
+        /* --- TABELA --- */
         table {
             border-collapse: collapse;
             width: 100%;
             background: white;
-            border-radius: 8px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
         }
+
         th, td {
             padding: 16px;
             text-align: left;
         }
+
         th {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1e40af; /* čista plava, bez gradijenta */
             color: white;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
             font-size: 0.85em;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
         }
+
         tr:nth-child(even) {
-            background: #f8f9fa;
+            background: #f7f9fc;
         }
+
         tr:hover {
-            background: #e9ecef;
+            background: #e8effa;
         }
+
+        /* --- POZICIJA BADGE --- */
         .position-badge {
-            background: #667eea;
+            background: #2563eb;
             color: white;
-            padding: 4px 12px;
+            padding: 6px 14px;
             border-radius: 12px;
             font-size: 0.85em;
             font-weight: 600;
         }
+
+        /* --- BROJ DRESA --- */
         .jersey-number {
             font-weight: bold;
-            color: #4b4ca2;
+            color: #1e3a8a;
             font-size: 1.2em;
         }
+
     </style>
 </head>
 <body>
